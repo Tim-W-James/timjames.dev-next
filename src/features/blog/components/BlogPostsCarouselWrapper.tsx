@@ -1,4 +1,3 @@
-import { connection } from "next/server";
 import { devdottoArticlesMeta } from "../services/devdottoArticle";
 import BlogPostsCarousel from "./BlogPostsCarousel";
 
@@ -13,10 +12,6 @@ type BlogPostsCarouselProps = {
    * Slugs for posts to exclude from carousel
    */
   excludeSlugs?: string[] | undefined;
-  /**
-   * Hide the carousel, rather than fail the page, if articles are unavailable
-   */
-  isOptional?: boolean | undefined;
 };
 
 /**
@@ -25,20 +20,8 @@ type BlogPostsCarouselProps = {
 const BlogPostsCarouselWrapper: React.FC<BlogPostsCarouselProps> = async ({
   title,
   excludeSlugs,
-  isOptional,
 }) => {
-  const latestArticles = await devdottoArticlesMeta(articlesToDisplay).catch(
-    async (error: unknown) => {
-      if (!isOptional) {
-        throw error;
-      }
-      // Only continues for pages rendered per request, such as for some crawlers.
-      // Prerendering fails here, so Next.js keeps serving the last good page
-      // instead of replacing it with one that has no articles.
-      await connection();
-      return [];
-    },
-  );
+  const latestArticles = await devdottoArticlesMeta(articlesToDisplay);
 
   return latestArticles.length > 0 ? (
     <BlogPostsCarousel

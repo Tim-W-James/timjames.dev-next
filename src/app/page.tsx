@@ -63,7 +63,7 @@ const Home: React.FC = () => (
           <div className={clsx("solid-background")}>
             <div className={clsx("container mx-auto pt-8")}>
               <AboutMe />
-              <BlogPostsCarouselWrapper isOptional />
+              <BlogPostsCarouselWrapper />
               <MajorProjects />
               <Skills />
               <div className={clsx("mt-8 flex justify-center")}>
