@@ -16,15 +16,19 @@ const BlogArticle: React.FC<BlogArticleContentProps> = ({ article }) => {
     <BlogArticleWrapper slug={article.slug} title={article.title || ""}>
       <div className={clsx("mx-auto flex", "flex-col")}>
         <div className={clsx("mr-4 text-right text-lg")}>
-          {new Date(article.published_timestamp).toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
+          <time dateTime={article.published_timestamp}>
+            {new Date(article.published_timestamp).toLocaleDateString("en-US", {
+              year: "numeric",
+              month: "short",
+              day: "numeric",
+            })}
+          </time>
         </div>
         <ImageWithLoading
-          alt="Blog cover"
+          alt={`Cover image for ${article.title}`}
+          fetchPriority="high"
           height={420}
+          loading="eager"
           src={article.cover_image}
           width={1000}
         />

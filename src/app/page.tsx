@@ -1,4 +1,6 @@
 import Button from "@components/buttons/Button";
+import JsonLd from "@components/JsonLd";
+import { homeJsonLd } from "@constants/structuredData";
 import BlogPostsCarouselWrapper from "@features/blog/components/BlogPostsCarouselWrapper";
 import FadeInClient from "@layout/FadeInClient";
 import ParallaxProviderClient from "@layout/ParallaxProviderClient";
@@ -20,6 +22,7 @@ export const metadata: Metadata = {
 
 const Home: React.FC = () => (
   <ParallaxProviderClient>
+    <JsonLd data={homeJsonLd} />
     <div
       className={clsx("text-center")}
       /* Force Google to use custom meta description for snippets */

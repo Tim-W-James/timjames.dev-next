@@ -27,9 +27,9 @@ const BlogCard: React.FC<BlogCardProps> = ({ article, isCarouselItem }) => {
       )}
     >
       <div className={clsx("flex h-full justify-between gap-4", "flex-col")}>
-        <Link href={`/blog/${article.slug}`}>
+        <Link href={`/blog/${article.slug}`} prefetch>
           <ImageWithLoading
-            alt="Thumbnail"
+            alt={article.title}
             borderClassNames={clsx("rounded-lg", "border-dark-accent")}
             className={clsx("aspect-wide")}
             height={175}
@@ -37,11 +37,16 @@ const BlogCard: React.FC<BlogCardProps> = ({ article, isCarouselItem }) => {
             width={350}
           />
           <div className={clsx("mr-2 text-right")}>
-            {new Date(article.published_timestamp).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            })}
+            <time dateTime={article.published_timestamp}>
+              {new Date(article.published_timestamp).toLocaleDateString(
+                "en-US",
+                {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                },
+              )}
+            </time>
           </div>
         </Link>
         <div className={clsx("flex gap-4", "flex-col")}>
@@ -49,6 +54,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ article, isCarouselItem }) => {
             <Link
               aria-labelledby={article.title}
               href={`/blog/${article.slug}`}
+              prefetch
               title="Read blog"
             >
               <h3
@@ -108,7 +114,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ article, isCarouselItem }) => {
               {article.comments_count > 0 ? article.comments_count : ""}
             </a>
           </div>
-          <Link href={`/blog/${article.slug}`}>
+          <Link href={`/blog/${article.slug}`} prefetch>
             <div>{article.reading_time_minutes} min read</div>
           </Link>
         </div>

@@ -4,6 +4,7 @@ import "@styles/main.scss";
 import backgroundImage from "@assets/images/bg-aurora.jpg";
 import AccessibilityProvider from "@components/AccessiblityProvider";
 import ErrorBoundaryClient from "@components/ErrorBoundaryClient";
+import { sharedOpenGraph, sharedTwitter, siteUrl } from "@constants/site";
 import Footer from "@layout/Footer";
 import Navbar from "@layout/nav/Navbar";
 import { Analytics } from "@vercel/analytics/next";
@@ -18,10 +19,6 @@ const outfit = Outfit({
   variable: "--font-outfit",
   weight: "400",
 });
-
-// biome-ignore lint/style/noProcessEnv: allowed for metadata
-// biome-ignore lint/correctness/noProcessGlobal: allowed for metadata
-const siteUrl = process.env.SITE_URL || "https://timjames.dev";
 
 export const metadata: Metadata = {
   title: {
@@ -44,30 +41,17 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(siteUrl),
   openGraph: {
+    ...sharedOpenGraph,
     title: "Tim James | Full-Stack Software Engineer 🚀",
     description:
       "Hi, I'm Tim William James, a full-stack developer from Canberra, Australia. My core technologies include TypeScript, React, and AWS.",
     url: siteUrl,
-    siteName: "Tim James Website",
-    images: [
-      {
-        url: "/assets/images/logo.png",
-        width: 800,
-        height: 600,
-        alt: "Tim James Logo",
-      },
-    ],
-    type: "website",
-    countryName: "Australia",
-    locale: "en-AU",
   },
   twitter: {
-    card: "summary_large_image",
+    ...sharedTwitter,
     title: "Tim James | Full-Stack Software Engineer 🚀",
     description:
       "Hi, I'm Tim William James, a full-stack developer from Canberra, Australia. My core technologies include TypeScript, React, and AWS.",
-    creator: "@TimWJames",
-    images: "/assets/images/logo.png",
   },
 };
 

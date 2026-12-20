@@ -1,3 +1,4 @@
+import { pageMetadata } from "@app/pageMetadata";
 import Button from "@components/buttons/Button";
 import { ROUTES } from "@constants/routes";
 import BlogCard from "@features/blog/components/BlogCard";
@@ -9,18 +10,10 @@ import { clsx } from "clsx";
 import type { Metadata } from "next";
 import { SiDevdotto, SiMedium } from "react-icons/si";
 
-export const metadata: Metadata = {
-  title: ROUTES.blog.title,
-  description: ROUTES.blog.description,
-  alternates: {
-    canonical: ROUTES.blog.route,
-  },
-};
+export const metadata: Metadata = pageMetadata(ROUTES.blog);
 
 const Blog: React.FC = async () => {
   const articles = await devdottoArticlesMeta();
-  const hasNoArticles =
-    !articles.success || (articles.success && articles.data.length === 0);
   return (
     <>
       <Header title={ROUTES.blog.title} />
@@ -57,14 +50,10 @@ const Blog: React.FC = async () => {
               className={clsx("flex justify-center gap-4 p-0", "flex-wrap")}
               data-chromatic="ignore"
             >
-              {hasNoArticles
-                ? null
-                : articles.data
-                    .sort(sortByPopularity)
-                    .map((articleMeta, index) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: stable list
-                      <BlogCard article={articleMeta} key={index} />
-                    ))}
+              {articles.toSorted(sortByPopularity).map((articleMeta, index) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: stable list
+                <BlogCard article={articleMeta} key={index} />
+              ))}
             </section>
           </FadeInClient>
         </div>

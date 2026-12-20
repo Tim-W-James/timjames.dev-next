@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   typedRoutes: true,
   cacheComponents: true,
+  partialPrefetching: true,
   sassOptions: {
     additionalData: `
       @use "@styles/colors.scss" as colors;

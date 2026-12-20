@@ -15,17 +15,23 @@ type BlogPostsCarouselProps = {
 };
 
 /**
- * Carousel to display latest blog posts
+ * Carousel to display latest blog posts. Omitted if articles are unavailable, so
+ * that an optional widget does not fail the page it is on.
  */
 const BlogPostsCarouselWrapper: React.FC<BlogPostsCarouselProps> = async ({
   title,
   excludeSlugs,
 }) => {
-  const latestArticles = await devdottoArticlesMeta(articlesToDisplay);
+  const latestArticles = await devdottoArticlesMeta(articlesToDisplay).catch(
+    (error: unknown) => {
+      console.error(new Error("Failed to load carousel", { cause: error }));
+      return [];
+    },
+  );
 
-  return latestArticles.success && latestArticles.data.length > 0 ? (
+  return latestArticles.length > 0 ? (
     <BlogPostsCarousel
-      articles={latestArticles.data}
+      articles={latestArticles}
       excludeSlugs={excludeSlugs}
       title={title}
     />
