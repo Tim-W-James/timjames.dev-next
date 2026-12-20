@@ -20,7 +20,8 @@
               "metadata",
               "generateMetadata",
               "viewport",
-              "generateStaticParams"
+              "generateStaticParams",
+              "instant"
             ]
           }
         }

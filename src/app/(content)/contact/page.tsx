@@ -1,3 +1,4 @@
+import { pageMetadata } from "@app/pageMetadata";
 import HashLink from "@components/HashLink";
 import { ROUTES } from "@constants/routes";
 import FadeInClient from "@layout/FadeInClient";
@@ -11,13 +12,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { MdEmail } from "react-icons/md";
 import { SiSpotify, SiSteam } from "react-icons/si";
 
-export const metadata: Metadata = {
-  title: ROUTES.contact.title,
-  description: ROUTES.contact.description,
-  alternates: {
-    canonical: ROUTES.contact.route,
-  },
-};
+export const metadata: Metadata = pageMetadata(ROUTES.contact);
 
 type SocialLinkProps = {
   icon: JSX.Element;

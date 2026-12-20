@@ -1,3 +1,4 @@
+import { pageMetadata } from "@app/pageMetadata";
 import Button from "@components/buttons/Button";
 import ScrollToTopButton from "@components/ScrollToTopButton";
 import { ROUTES } from "@constants/routes";
@@ -9,13 +10,7 @@ import { clsx } from "clsx";
 import type { Metadata } from "next";
 import { BsGithub } from "react-icons/bs";
 
-export const metadata: Metadata = {
-  title: ROUTES.projects.title,
-  description: ROUTES.projects.description,
-  alternates: {
-    canonical: ROUTES.projects.route,
-  },
-};
+export const metadata: Metadata = pageMetadata(ROUTES.projects);
 
 const Projects: React.FC = () => {
   return (
